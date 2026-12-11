@@ -8,6 +8,7 @@ Usage examples:
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -21,6 +22,9 @@ from .auto import prepare_annotations, prepare_eqtl, prepare_tad
 
 
 def repo_root() -> Path:
+    workspace = os.environ.get("PEREGRINE_WORKSPACE")
+    if workspace:
+        return Path(workspace).expanduser().resolve()
     return Path(__file__).resolve().parent.parent
 
 
